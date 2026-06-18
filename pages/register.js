@@ -1,6 +1,6 @@
 import React from 'react';
 import { useRouter } from 'next/router';
-import RegisterForm from './index';
+import RegisterForm from './Caccount';
 
 export default function RegisterPage() {
   const router = useRouter();
