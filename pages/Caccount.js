@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import {
   User,
   Mail,
@@ -15,6 +15,22 @@ export default function RegisterForm({
   onSuccess,
   onNavigateToLogin
 }) {
+  const formVariants = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: 0.06
+      }
+    }
+  };
+
+  const fieldVariant = {
+    hidden: { opacity: 0, y: 10 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.32, ease: 'easeOut' } }
+  };
+
+  const buttonHover = { scale: 1.02 };
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -101,8 +117,8 @@ export default function RegisterForm({
           <p className="mt-2 text-sm text-[var(--muted)]">Fill in the details below to get started.</p>
 
           <div className="mt-10">
-            <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-              <div>
+            <motion.form onSubmit={handleSubmit} variants={formVariants} initial="hidden" animate="show" className="space-y-6" noValidate>
+              <motion.div variants={fieldVariant}>
                 <label htmlFor="name" className="block text-sm font-medium text-[var(--foreground)]/80">
                   Full name
                 </label>
@@ -121,9 +137,9 @@ export default function RegisterForm({
                     className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                   />
                 </div>
-              </div>
+              </motion.div>
  
-              <div>
+              <motion.div variants={fieldVariant}>
                 <label htmlFor="email" className="block text-sm font-medium text-[var(--foreground)]/80">
                   Email address
                 </label>
@@ -142,10 +158,10 @@ export default function RegisterForm({
                     className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                   />
                 </div>
-              </div>
+              </motion.div>
  
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
+              <motion.div variants={fieldVariant} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <motion.div variants={fieldVariant}>
                   <label className="block text-sm font-medium text-[var(--foreground)]/80">Password</label>
                   <div className="mt-2 relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -159,9 +175,9 @@ export default function RegisterForm({
                       className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                     />
                   </div>
-                </div>
- 
-                <div>
+                </motion.div>
+
+                <motion.div variants={fieldVariant}>
                   <label className="block text-sm font-medium text-[var(--foreground)]/80">Confirm</label>
                   <div className="mt-2 relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -175,10 +191,10 @@ export default function RegisterForm({
                       className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                     />
                   </div>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
  
-              <div className="bg-[var(--surface)] border border-[color:var(--border)] rounded-xl p-4 text-sm text-[var(--muted)]">
+              <motion.div variants={fieldVariant} className="bg-[var(--surface)] border border-[color:var(--border)] rounded-xl p-4 text-sm text-[var(--muted)]">
                 <div className="flex items-center gap-2 mb-2">
                   <CheckCircle2 className={isMinLength ? 'text-green-500' : 'text-[var(--border)]'} size={16} />
                   <span>Minimum 8 characters long</span>
@@ -187,15 +203,17 @@ export default function RegisterForm({
                   <CheckCircle2 className={isMatching ? 'text-green-500' : 'text-[var(--border)]'} size={16} />
                   <span>Passwords must match</span>
                 </div>
-              </div>
+              </motion.div>
  
               {errorMsg && (
-                <p role="alert" className="text-sm text-red-500">{errorMsg}</p>
+                <motion.p role="alert" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-sm text-red-500">{errorMsg}</motion.p>
               )}
  
-              <button
+              <motion.button
                 type="submit"
                 disabled={isSubmitting}
+                whileHover={buttonHover}
+                whileTap={{ scale: 0.98 }}
                 className="flex w-full justify-center items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 transition-all disabled:opacity-70"
               >
                 {isSubmitting ? (
@@ -214,8 +232,8 @@ export default function RegisterForm({
                     <ArrowRight className="h-5 w-5" />
                   </>
                 )}
-              </button>
-            </form>
+              </motion.button>
+              </motion.form>
  
             <div className="mt-8">
               <div className="relative">
@@ -228,14 +246,14 @@ export default function RegisterForm({
               </div>
  
               <div className="mt-6 grid grid-cols-2 gap-4">
-                <button className="flex w-full items-center justify-center gap-3 rounded-xl border border-[color:var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm font-semibold text-[var(--foreground)] shadow-sm hover:bg-[var(--input-bg)] transition-all">
+                <motion.button whileHover={buttonHover} whileTap={{ scale: 0.98 }} className="flex w-full items-center justify-center gap-3 rounded-xl border border-[color:var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm font-semibold text-[var(--foreground)] shadow-sm hover:bg-[var(--input-bg)] transition-all">
                   <span className="flex h-5 w-5 items-center justify-center rounded bg-[var(--input-bg)] text-xs font-bold text-[var(--muted)]">G</span>
                   Google
-                </button>
-                <button className="flex w-full items-center justify-center gap-3 rounded-xl border border-[color:var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm font-semibold text-[var(--foreground)] shadow-sm hover:bg-[var(--input-bg)] transition-all">
+                </motion.button>
+                <motion.button whileHover={buttonHover} whileTap={{ scale: 0.98 }} className="flex w-full items-center justify-center gap-3 rounded-xl border border-[color:var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm font-semibold text-[var(--foreground)] shadow-sm hover:bg-[var(--input-bg)] transition-all">
                   <span className="flex h-5 w-5 items-center justify-center rounded bg-[var(--input-bg)] text-xs font-bold text-[var(--muted)]">F</span>
                   GitHub
-                </button>
+                </motion.button>
               </div>
             </div>
  
@@ -264,7 +282,7 @@ export default function RegisterForm({
               <div className="absolute -bottom-8 left-20 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40"></div>
               
               <div className="relative h-full flex flex-col justify-center gap-8">
-                <div className="bg-[color:var(--card)] backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[color:var(--card-border)] transform translate-x-4 -rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
+                <motion.div initial={{ opacity: 0, x: 50, rotate: -10 }} animate={{ opacity: 1, x: 0, rotate: -3 }} transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 1, 0.5, 1] }} className="bg-[color:var(--card)] backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[color:var(--card-border)] transform translate-x-4 -rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
                   <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-4">
                       <div className="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
@@ -281,9 +299,9 @@ export default function RegisterForm({
                     <div className="h-2 w-full bg-[color:var(--input-bg)] rounded-full"></div>
                     <div className="h-2 w-5/6 bg-[color:var(--input-bg)] rounded-full"></div>
                   </div>
-                </div>
+                </motion.div>
                 
-                <div className="bg-[color:var(--card)] backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[color:var(--card-border)] transform -translate-x-8 rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
+                <motion.div initial={{ opacity: 0, x: -50, rotate: 10 }} animate={{ opacity: 1, x: 0, rotate: 3 }} transition={{ duration: 0.7, delay: 0.4, ease: [0.25, 1, 0.5, 1] }} className="bg-[color:var(--card)] backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[color:var(--card-border)] transform -translate-x-8 rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
                   <div className="flex items-center gap-4 mb-6">
                     <ShieldCheck className="h-10 w-10 text-indigo-600" />
                     <div>
@@ -295,7 +313,7 @@ export default function RegisterForm({
                     <div className="h-2 w-full bg-[color:var(--input-bg)] rounded-full"></div>
                     <div className="h-2 w-4/5 bg-[color:var(--input-bg)] rounded-full"></div>
                   </div>
-                </div>
+                </motion.div>
               </div>
             </div>
           </div>
