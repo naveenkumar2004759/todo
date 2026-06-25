@@ -10,7 +10,7 @@ export default function RegisterPage() {
   };
 
   const handleNavigateToLogin = () => {
-    router.push('/login');
+    router.push('/');
   };
 
   return (

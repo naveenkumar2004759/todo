@@ -29,7 +29,7 @@ export default function RegisterForm({
     password === confirmPassword &&
     confirmPassword.length > 0;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
 
@@ -47,57 +47,41 @@ export default function RegisterForm({
 
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      try {
-        const existingUsersRaw =
-          localStorage.getItem('taskflow_users') || '[]';
-
-        const existingUsers =
-          JSON.parse(existingUsersRaw);
-
-        const userExists = existingUsers.some(
-          (u) =>
-            u.email.toLowerCase() ===
-            email.toLowerCase()
-        );
-
-        if (userExists) {
-          setErrorMsg(
-            'An account with this email already exists.'
-          );
-          setIsSubmitting(false);
-          return;
-        }
-
-        const newUser = {
+    try {
+      const response = await fetch('/api/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
           name,
           email,
-          password
-        };
+          password,
+          confirmPassword
+        })
+      });
 
-        existingUsers.push(newUser);
+      const data = await response.json();
 
-        localStorage.setItem(
-          'taskflow_users',
-          JSON.stringify(existingUsers)
-        );
-
-        setIsSuccess(true);
-
-        setTimeout(() => {
-          onSuccess({ name, email });
-        }, 1200);
-      } catch {
-        setErrorMsg(
-          'An error occurred. Please try again.'
-        );
+      if (!response.ok) {
+        setErrorMsg(data?.error || 'An error occurred. Please try again.');
         setIsSubmitting(false);
+        return;
       }
-    }, 1500);
+
+      setIsSuccess(true);
+      setTimeout(() => {
+        onSuccess({ name, email });
+      }, 1200);
+    } catch (error) {
+      console.error(error);
+      setErrorMsg('An error occurred. Please try again.');
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <main className="min-h-screen flex bg-white text-slate-900">
+    <main className="min-h-screen flex bg-[var(--background)] text-[var(--foreground)]">
       {/* Left Column: Form */}
       <div className="flex-1 flex flex-col justify-center px-4 py-12 sm:px-12 lg:flex-none lg:w-[500px] xl:w-[600px] lg:px-24 overflow-y-auto">
         <motion.div
@@ -110,21 +94,21 @@ export default function RegisterForm({
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-500/20">
               <LayoutDashboard className="h-6 w-6" />
             </div>
-            <span className="text-2xl font-bold tracking-tight text-slate-900">TaskFlow</span>
+            <span className="text-2xl font-bold tracking-tight text-[var(--foreground)]">TaskFlow</span>
           </div>
 
-          <h2 className="text-3xl font-semibold tracking-tight text-slate-900">Create an account</h2>
-          <p className="mt-2 text-sm text-slate-500">Fill in the details below to get started.</p>
+          <h2 className="text-3xl font-semibold tracking-tight text-[var(--foreground)]">Create an account</h2>
+          <p className="mt-2 text-sm text-[var(--muted)]">Fill in the details below to get started.</p>
 
           <div className="mt-10">
             <form onSubmit={handleSubmit} className="space-y-6" noValidate>
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-slate-700">
+                <label htmlFor="name" className="block text-sm font-medium text-[var(--foreground)]/80">
                   Full name
                 </label>
                 <div className="mt-2 relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <User className="h-5 w-5 text-slate-400" />
+                    <User className="h-5 w-5 text-[var(--muted)]" />
                   </div>
                   <input
                     id="name"
@@ -134,18 +118,18 @@ export default function RegisterForm({
                     onChange={(e) => setName(e.target.value)}
                     placeholder="John Doe"
                     required
-                    className="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                    className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                   />
                 </div>
               </div>
  
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-700">
+                <label htmlFor="email" className="block text-sm font-medium text-[var(--foreground)]/80">
                   Email address
                 </label>
                 <div className="mt-2 relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-slate-400" />
+                    <Mail className="h-5 w-5 text-[var(--muted)]" />
                   </div>
                   <input
                     id="email"
@@ -155,52 +139,52 @@ export default function RegisterForm({
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="john@example.com"
                     required
-                    className="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                    className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                   />
                 </div>
               </div>
  
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">Password</label>
+                  <label className="block text-sm font-medium text-[var(--foreground)]/80">Password</label>
                   <div className="mt-2 relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <Lock className="h-5 w-5 text-slate-400" />
+                      <Lock className="h-5 w-5 text-[var(--muted)]" />
                     </div>
                     <input
                       type="password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                      className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                     />
                   </div>
                 </div>
  
                 <div>
-                  <label className="block text-sm font-medium text-slate-700">Confirm</label>
+                  <label className="block text-sm font-medium text-[var(--foreground)]/80">Confirm</label>
                   <div className="mt-2 relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <ShieldCheck className="h-5 w-5 text-slate-400" />
+                      <ShieldCheck className="h-5 w-5 text-[var(--muted)]" />
                     </div>
                     <input
                       type="password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                      className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                     />
                   </div>
                 </div>
               </div>
  
-              <div className="bg-slate-50 border border-slate-100 rounded-xl p-4 text-sm text-slate-600">
+              <div className="bg-[var(--surface)] border border-[color:var(--border)] rounded-xl p-4 text-sm text-[var(--muted)]">
                 <div className="flex items-center gap-2 mb-2">
-                  <CheckCircle2 className={isMinLength ? 'text-green-500' : 'text-slate-300'} size={16} />
+                  <CheckCircle2 className={isMinLength ? 'text-green-500' : 'text-[var(--border)]'} size={16} />
                   <span>Minimum 8 characters long</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className={isMatching ? 'text-green-500' : 'text-slate-300'} size={16} />
+                  <CheckCircle2 className={isMatching ? 'text-green-500' : 'text-[var(--border)]'} size={16} />
                   <span>Passwords must match</span>
                 </div>
               </div>
@@ -236,26 +220,26 @@ export default function RegisterForm({
             <div className="mt-8">
               <div className="relative">
                 <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                  <div className="w-full border-t border-slate-200" />
+                  <div className="w-full border-t border-[color:var(--border)]" />
                 </div>
                 <div className="relative flex justify-center text-sm font-medium leading-6">
-                  <span className="bg-white px-6 text-slate-500">Or continue with</span>
+                  <span className="bg-[var(--surface)] px-6 text-[var(--muted)]">Or continue with</span>
                 </div>
               </div>
  
               <div className="mt-6 grid grid-cols-2 gap-4">
-                <button className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 shadow-sm hover:bg-slate-50 transition-all">
-                  <span className="flex h-5 w-5 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-600">G</span>
+                <button className="flex w-full items-center justify-center gap-3 rounded-xl border border-[color:var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm font-semibold text-[var(--foreground)] shadow-sm hover:bg-[var(--input-bg)] transition-all">
+                  <span className="flex h-5 w-5 items-center justify-center rounded bg-[var(--input-bg)] text-xs font-bold text-[var(--muted)]">G</span>
                   Google
                 </button>
-                <button className="flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 shadow-sm hover:bg-slate-50 transition-all">
-                  <span className="flex h-5 w-5 items-center justify-center rounded bg-slate-100 text-xs font-bold text-slate-600">F</span>
+                <button className="flex w-full items-center justify-center gap-3 rounded-xl border border-[color:var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm font-semibold text-[var(--foreground)] shadow-sm hover:bg-[var(--input-bg)] transition-all">
+                  <span className="flex h-5 w-5 items-center justify-center rounded bg-[var(--input-bg)] text-xs font-bold text-[var(--muted)]">F</span>
                   GitHub
                 </button>
               </div>
             </div>
  
-            <p className="mt-10 text-center text-sm text-slate-500">
+            <p className="mt-10 text-center text-sm text-[var(--muted)]">
               Already have an account?{' '}
               <button
                 onClick={onNavigateToLogin}
@@ -270,8 +254,8 @@ export default function RegisterForm({
       </div>
  
       {/* Right Column: Decorative */}
-      <div className="hidden lg:block relative flex-1 bg-slate-50 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-100 via-slate-50 to-white"></div>
+      <div className="hidden lg:block relative flex-1 bg-[var(--surface)] overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-100 via-[var(--surface)] to-[var(--surface)]"></div>
         <div className="absolute inset-0 object-cover w-full h-full">
           <div className="absolute inset-0 flex items-center justify-center p-24">
             <div className="relative w-full max-w-lg aspect-square">
@@ -280,7 +264,7 @@ export default function RegisterForm({
               <div className="absolute -bottom-8 left-20 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40"></div>
               
               <div className="relative h-full flex flex-col justify-center gap-8">
-                <div className="bg-white/60 backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white transform translate-x-4 -rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
+                <div className="bg-[color:var(--card)] backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[color:var(--card-border)] transform translate-x-4 -rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
                   <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-4">
                       <div className="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
@@ -288,28 +272,28 @@ export default function RegisterForm({
                       </div>
                       <div>
                         <div className="h-3 w-32 bg-slate-200 rounded-full"></div>
-                        <div className="h-2 w-24 bg-slate-100 rounded-full mt-3"></div>
+                        <div className="h-2 w-24 bg-[color:var(--input-bg)] rounded-full mt-3"></div>
                       </div>
                     </div>
                     <div className="h-6 w-16 bg-blue-50 rounded-full"></div>
                   </div>
                   <div className="space-y-3">
-                    <div className="h-2 w-full bg-slate-100 rounded-full"></div>
-                    <div className="h-2 w-5/6 bg-slate-100 rounded-full"></div>
+                    <div className="h-2 w-full bg-[color:var(--input-bg)] rounded-full"></div>
+                    <div className="h-2 w-5/6 bg-[color:var(--input-bg)] rounded-full"></div>
                   </div>
                 </div>
                 
-                <div className="bg-white/60 backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white transform -translate-x-8 rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
+                <div className="bg-[color:var(--card)] backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[color:var(--card-border)] transform -translate-x-8 rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
                   <div className="flex items-center gap-4 mb-6">
                     <ShieldCheck className="h-10 w-10 text-indigo-600" />
                     <div>
                       <div className="h-3 w-28 bg-slate-200 rounded-full"></div>
-                      <div className="h-2 w-20 bg-slate-100 rounded-full mt-3"></div>
+                      <div className="h-2 w-20 bg-[color:var(--input-bg)] rounded-full mt-3"></div>
                     </div>
                   </div>
                   <div className="space-y-3">
-                    <div className="h-2 w-full bg-slate-100 rounded-full"></div>
-                    <div className="h-2 w-4/5 bg-slate-100 rounded-full"></div>
+                    <div className="h-2 w-full bg-[color:var(--input-bg)] rounded-full"></div>
+                    <div className="h-2 w-4/5 bg-[color:var(--input-bg)] rounded-full"></div>
                   </div>
                 </div>
               </div>
@@ -324,19 +308,19 @@ export default function RegisterForm({
           <motion.div 
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-white rounded-2xl p-8 w-full max-w-sm text-center shadow-2xl border border-slate-100"
+            className="bg-[var(--surface)] rounded-2xl p-8 w-full max-w-sm text-center shadow-2xl border border-[color:var(--border)]"
           >
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100 mb-6">
               <CheckCircle2 className="text-green-600 h-8 w-8" />
             </div>
-            <h3 className="text-xl font-semibold text-slate-900">Account created</h3>
-            <p className="mt-2 text-sm text-slate-500">Your account has been created successfully.</p>
+            <h3 className="text-xl font-semibold text-[var(--foreground)]">Account created</h3>
+            <p className="mt-2 text-sm text-[var(--muted)]">Your account has been created successfully.</p>
             <div className="mt-8">
               <button
                 onClick={() => onSuccess({ name, email })}
                 className="flex w-full justify-center items-center gap-2 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-all"
               >
-                Continue to Dashboard
+                Continue to login
               </button>
             </div>
           </motion.div>
