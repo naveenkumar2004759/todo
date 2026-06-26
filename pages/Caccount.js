@@ -164,7 +164,7 @@ export default function RegisterForm({
                     onChange={(e) => setName(e.target.value)}
                     placeholder="John Doe"
                     required
-                    className="block w-full pl-10 pr-3 py-2.5 bg-white border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                    className="block w-full pl-10 pr-3 py-2.5 bg-white border border-[color:var(--input-border)] rounded-xl text-sm text-black placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                   />
                 </div>
               </motion.div>
@@ -185,7 +185,7 @@ export default function RegisterForm({
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="john@example.com"
                     required
-                    className="block w-full pl-10 pr-3 py-2.5 bg-white border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                    className="block w-full pl-10 pr-3 py-2.5 bg-white border border-[color:var(--input-border)] rounded-xl text-sm text-black placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                   />
                 </div>
               </motion.div>
