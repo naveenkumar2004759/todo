@@ -42,12 +42,12 @@ export default function LoginForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-[var(--muted)]">
+        <label htmlFor="email" className="block text-sm font-medium text-black">
           Email address
         </label>
         <div className="mt-2 relative">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <Mail className="h-5 w-5 text-[var(--muted)]" />
+            <Mail className="h-5 w-5 text-gray-500" />
           </div>
           <input
             id="email"
@@ -56,18 +56,18 @@ export default function LoginForm() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="name@company.com"
             required
-            className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+            className="block w-full pl-10 pr-3 py-2.5 bg-white border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
           />
         </div>
       </div>
 
       <div>
         <div className="flex items-center justify-between">
-          <label htmlFor="password" className="block text-sm font-medium text-[var(--muted)]">Password</label>
+          <label htmlFor="password" className="block text-sm font-medium text-black">Password</label>
         </div>
         <div className="mt-2 relative">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <Lock className="h-5 w-5 text-[var(--muted)]" />
+            <Lock className="h-5 w-5 text-gray-500" />
           </div>
           <input
             id="password"
@@ -76,7 +76,7 @@ export default function LoginForm() {
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
             required
-            className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+            className="block w-full pl-10 pr-3 py-2.5 bg-white border border-[color:var(--input-border)] rounded-xl text-sm text-black placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
           />
         </div>
       </div>

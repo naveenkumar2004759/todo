@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import {
   User,
   Mail,
@@ -97,7 +98,36 @@ export default function RegisterForm({
   };
 
   return (
-    <main className="min-h-screen flex bg-[var(--background)] text-[var(--foreground)]">
+    <main className="min-h-screen flex bg-white text-black">
+      <div className="hidden lg:block relative flex-1 bg-[var(--surface)] overflow-hidden">
+        <Image
+          src="todo.avif"
+          alt="A person checking off items on a to-do list"
+          width={1920}
+          height={1280}
+          loading="eager"
+          className="absolute inset-0 h-full w-full object-cover"
+          unoptimized
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[rgba(50,48,44,0.65)] via-[rgba(15,23,42,0.35)] to-[rgba(0,0,0,0.45)]"></div>
+        <div className="absolute inset-0 flex flex-col justify-between p-10 text-white">
+          <div className="flex items-center gap-3 rounded-full bg-white/10 px-4 py-2 text-sm font-medium backdrop-blur">
+            <span className="h-8 w-8 flex items-center justify-center rounded-full bg-white/20">T</span>
+            <span>TaskFlow</span>
+          </div>
+
+          <div className="max-w-xl">
+            <p className="uppercase tracking-[0.3em] text-sm text-blue-200/80">Productivity platform</p>
+            <h1 className="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+              Elevate your productivity.
+            </h1>
+            <p className="mt-4 text-base leading-7 text-white/80">
+              The complete task management experience for modern teams, with clear priorities, effortless planning, and reliable progress tracking.
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Left Column: Form */}
       <div className="flex-1 flex flex-col justify-center px-4 py-12 sm:px-12 lg:flex-none lg:w-[500px] xl:w-[600px] lg:px-24 overflow-y-auto">
         <motion.div
@@ -107,19 +137,19 @@ export default function RegisterForm({
           className="mx-auto w-full max-w-sm lg:w-96"
         >
           <div className="flex items-center gap-3 mb-8">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-500/20">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-black shadow-lg shadow-blue-500/20">
               <LayoutDashboard className="h-6 w-6" />
             </div>
-            <span className="text-2xl font-bold tracking-tight text-[var(--foreground)]">TaskFlow</span>
+            <span className="text-2xl font-bold tracking-tight text-black">TaskFlow</span>
           </div>
 
-          <h2 className="text-3xl font-semibold tracking-tight text-[var(--foreground)]">Create an account</h2>
+          <h2 className="text-3xl font-semibold tracking-tight text-black">Create an account</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">Fill in the details below to get started.</p>
 
           <div className="mt-10">
             <motion.form onSubmit={handleSubmit} variants={formVariants} initial="hidden" animate="show" className="space-y-6" noValidate>
               <motion.div variants={fieldVariant}>
-                <label htmlFor="name" className="block text-sm font-medium text-[var(--foreground)]/80">
+                <label htmlFor="name" className="block text-sm font-medium text-black">
                   Full name
                 </label>
                 <div className="mt-2 relative">
@@ -134,13 +164,13 @@ export default function RegisterForm({
                     onChange={(e) => setName(e.target.value)}
                     placeholder="John Doe"
                     required
-                    className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                    className="block w-full pl-10 pr-3 py-2.5 bg-white border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                   />
                 </div>
               </motion.div>
  
               <motion.div variants={fieldVariant}>
-                <label htmlFor="email" className="block text-sm font-medium text-[var(--foreground)]/80">
+                <label htmlFor="email" className="block text-sm font-medium text-black">
                   Email address
                 </label>
                 <div className="mt-2 relative">
@@ -155,14 +185,14 @@ export default function RegisterForm({
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="john@example.com"
                     required
-                    className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                    className="block w-full pl-10 pr-3 py-2.5 bg-white border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                   />
                 </div>
               </motion.div>
  
               <motion.div variants={fieldVariant} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <motion.div variants={fieldVariant}>
-                  <label className="block text-sm font-medium text-[var(--foreground)]/80">Password</label>
+                  <label className="block text-sm font-medium text-black">Password</label>
                   <div className="mt-2 relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <Lock className="h-5 w-5 text-[var(--muted)]" />
@@ -172,13 +202,13 @@ export default function RegisterForm({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                      className="block w-full pl-10 pr-3 py-2.5 bg-white border border-[color:var(--input-border)] rounded-xl text-sm text-black placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                     />
                   </div>
                 </motion.div>
 
                 <motion.div variants={fieldVariant}>
-                  <label className="block text-sm font-medium text-[var(--foreground)]/80">Confirm</label>
+                  <label className="block text-sm font-medium text-black">Confirm</label>
                   <div className="mt-2 relative">
                     <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                       <ShieldCheck className="h-5 w-5 text-[var(--muted)]" />
@@ -188,13 +218,13 @@ export default function RegisterForm({
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="block w-full pl-10 pr-3 py-2.5 bg-[var(--input-bg)] border border-[color:var(--input-border)] rounded-xl text-sm text-[var(--foreground)] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                      className="block w-full pl-10 pr-3 py-2.5 bg-white border border-[color:var(--input-border)] rounded-xl text-sm text-black placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
                     />
                   </div>
                 </motion.div>
               </motion.div>
  
-              <motion.div variants={fieldVariant} className="bg-[var(--surface)] border border-[color:var(--border)] rounded-xl p-4 text-sm text-[var(--muted)]">
+              <motion.div variants={fieldVariant} className="bg-black/20 border border-[color:var(--border)] rounded-xl p-4 text-sm text-black">
                 <div className="flex items-center gap-2 mb-2">
                   <CheckCircle2 className={isMinLength ? 'text-green-500' : 'text-[var(--border)]'} size={16} />
                   <span>Minimum 8 characters long</span>
@@ -235,27 +265,6 @@ export default function RegisterForm({
               </motion.button>
               </motion.form>
  
-            <div className="mt-8">
-              <div className="relative">
-                <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                  <div className="w-full border-t border-[color:var(--border)]" />
-                </div>
-                <div className="relative flex justify-center text-sm font-medium leading-6">
-                  <span className="bg-[var(--surface)] px-6 text-[var(--muted)]">Or continue with</span>
-                </div>
-              </div>
- 
-              <div className="mt-6 grid grid-cols-2 gap-4">
-                <motion.button whileHover={buttonHover} whileTap={{ scale: 0.98 }} className="flex w-full items-center justify-center gap-3 rounded-xl border border-[color:var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm font-semibold text-[var(--foreground)] shadow-sm hover:bg-[var(--input-bg)] transition-all">
-                  <span className="flex h-5 w-5 items-center justify-center rounded bg-[var(--input-bg)] text-xs font-bold text-[var(--muted)]">G</span>
-                  Google
-                </motion.button>
-                <motion.button whileHover={buttonHover} whileTap={{ scale: 0.98 }} className="flex w-full items-center justify-center gap-3 rounded-xl border border-[color:var(--border)] bg-[var(--surface)] px-3 py-2.5 text-sm font-semibold text-[var(--foreground)] shadow-sm hover:bg-[var(--input-bg)] transition-all">
-                  <span className="flex h-5 w-5 items-center justify-center rounded bg-[var(--input-bg)] text-xs font-bold text-[var(--muted)]">F</span>
-                  GitHub
-                </motion.button>
-              </div>
-            </div>
  
             <p className="mt-10 text-center text-sm text-[var(--muted)]">
               Already have an account?{' '}
@@ -271,54 +280,7 @@ export default function RegisterForm({
         </motion.div>
       </div>
  
-      {/* Right Column: Decorative */}
-      <div className="hidden lg:block relative flex-1 bg-[var(--surface)] overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-100 via-[var(--surface)] to-[var(--surface)]"></div>
-        <div className="absolute inset-0 object-cover w-full h-full">
-          <div className="absolute inset-0 flex items-center justify-center p-24">
-            <div className="relative w-full max-w-lg aspect-square">
-              <div className="absolute top-0 left-0 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40"></div>
-              <div className="absolute top-0 right-0 w-72 h-72 bg-indigo-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40"></div>
-              <div className="absolute -bottom-8 left-20 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40"></div>
-              
-              <div className="relative h-full flex flex-col justify-center gap-8">
-                <motion.div initial={{ opacity: 0, x: 50, rotate: -10 }} animate={{ opacity: 1, x: 0, rotate: -3 }} transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 1, 0.5, 1] }} className="bg-[color:var(--card)] backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[color:var(--card-border)] transform translate-x-4 -rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-4">
-                      <div className="h-12 w-12 rounded-full bg-blue-100 flex items-center justify-center">
-                        <User className="h-6 w-6 text-blue-600" />
-                      </div>
-                      <div>
-                        <div className="h-3 w-32 bg-slate-200 rounded-full"></div>
-                        <div className="h-2 w-24 bg-[color:var(--input-bg)] rounded-full mt-3"></div>
-                      </div>
-                    </div>
-                    <div className="h-6 w-16 bg-blue-50 rounded-full"></div>
-                  </div>
-                  <div className="space-y-3">
-                    <div className="h-2 w-full bg-[color:var(--input-bg)] rounded-full"></div>
-                    <div className="h-2 w-5/6 bg-[color:var(--input-bg)] rounded-full"></div>
-                  </div>
-                </motion.div>
-                
-                <motion.div initial={{ opacity: 0, x: -50, rotate: 10 }} animate={{ opacity: 1, x: 0, rotate: 3 }} transition={{ duration: 0.7, delay: 0.4, ease: [0.25, 1, 0.5, 1] }} className="bg-[color:var(--card)] backdrop-blur-xl p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-[color:var(--card-border)] transform -translate-x-8 rotate-3 hover:rotate-0 hover:scale-105 transition-all duration-500">
-                  <div className="flex items-center gap-4 mb-6">
-                    <ShieldCheck className="h-10 w-10 text-indigo-600" />
-                    <div>
-                      <div className="h-3 w-28 bg-slate-200 rounded-full"></div>
-                      <div className="h-2 w-20 bg-[color:var(--input-bg)] rounded-full mt-3"></div>
-                    </div>
-                  </div>
-                  <div className="space-y-3">
-                    <div className="h-2 w-full bg-[color:var(--input-bg)] rounded-full"></div>
-                    <div className="h-2 w-4/5 bg-[color:var(--input-bg)] rounded-full"></div>
-                  </div>
-                </motion.div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    
  
       {/* Success Modal */}
       {isSuccess && (
@@ -343,6 +305,7 @@ export default function RegisterForm({
             </div>
           </motion.div>
         </div>
+        
       )}
     </main>
   );
