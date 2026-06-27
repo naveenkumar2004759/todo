@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: #f8fafc;
+  --foreground: #111827;
   --surface: #ffffff;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --card: rgba(255, 255, 255, 0.68);
-  --card-border: rgba(226, 232, 240, 0.8);
-  --input-bg: #ffffff;
-  --input-border: #cbd5e1;
+  --muted: #6b7280;
+  --border: #d1d5db;
+  --card: rgba(255, 255, 255, 0.88);
+  --card-border: rgba(209, 213, 219, 0.9);
+  --input-bg: #f8fafc;
+  --input-border: #d1d5db;
 }
 
 @media (prefers-color-scheme: dark) {
