@@ -7,6 +7,8 @@ import Image from 'next/image';
 
 export default function LoginPage() {
   return (
+  <>
+    <title>TaskFlow - Login   </title>
     <main className="min-h-screen flex bg-white text-gray-800">
       <div className="flex-1 flex flex-col justify-center px-4 sm:px-12 lg:flex-none lg:w-[500px] xl:w-[600px] lg:px-24">
       
@@ -60,5 +62,6 @@ export default function LoginPage() {
         </div>
      </div>
     </main>
+    </>
   );
 }

@@ -55,6 +55,7 @@ export default function DashboardPage() {
 
   return (
 	<>
+  <title>TaskFlow - Dashboard</title>
 	<Header />
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
