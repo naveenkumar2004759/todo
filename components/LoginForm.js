@@ -31,6 +31,10 @@ export default function LoginForm() {
         return;
       }
 
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem('taskflow-user-id', data.id);
+      }
+
       router.push('/dashboard');
     } catch (error) {
       console.error(error);

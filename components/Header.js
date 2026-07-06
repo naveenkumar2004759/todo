@@ -5,7 +5,7 @@ export default function Header() {
   return (
     <header className="border-b border-[var(--card-border)] bg-[var(--card)]/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.3em] text-blue-600 sm:text-base">
+        <Link href="/dashboard" className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.3em] text-blue-600 sm:text-base">
           <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm">
             <LayoutDashboard className="h-5 w-5" />
           </span>

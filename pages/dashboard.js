@@ -4,51 +4,89 @@ import React, { useEffect, useState } from 'react';
 export default function DashboardPage() {
   const [taskText, setTaskText] = useState('');
   const [tasks, setTasks] = useState([]);
+  const [isSaving, setIsSaving] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const userId = typeof window !== 'undefined' ? window.localStorage.getItem('taskflow-user-id') : null;
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const savedTasks = window.localStorage.getItem('taskflow-todos');
-    if (!savedTasks) return;
+    if (!userId) return;
+
+    const loadTasks = async () => {
+      try {
+        const res = await fetch(`/api/tasks?userId=${encodeURIComponent(userId)}`);
+        const data = await res.json();
+        if (res.ok) {
+          setTasks(data.tasks || []);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    loadTasks();
+  }, [userId]);
+
+  const syncTasks = async (nextTasks) => {
+    if (!userId) return;
+
+    setIsSaving(true);
+    setErrorMsg('');
+
     try {
-      setTasks(JSON.parse(savedTasks));
-    } catch {
-      setTasks([]);
+      const res = await fetch('/api/tasks', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId, tasks: nextTasks })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || 'Unable to save tasks.');
+      }
+      setTasks(data.tasks || []);
+    } catch (error) {
+      console.error(error);
+      setErrorMsg(error.message || 'Unable to save tasks.');
+    } finally {
+      setIsSaving(false);
     }
-  }, []);
+  };
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    window.localStorage.setItem('taskflow-todos', JSON.stringify(tasks));
-  }, [tasks]);
-
-  const addTask = (event) => {
+  const addTask = async (event) => {
     event.preventDefault();
     const trimmed = taskText.trim();
-    if (!trimmed) return;
-    setTasks([{
+    if (!trimmed || !userId) return;
+
+    const nextTasks = [{
       id: Date.now(),
       text: trimmed,
       completed: false,
-    }, ...tasks]);
+    }, ...tasks];
+
     setTaskText('');
+    await syncTasks(nextTasks);
   };
 
-  const toggleTask = (taskId) => {
-    setTasks(tasks.map((task) =>
+  const toggleTask = async (taskId) => {
+    const nextTasks = tasks.map((task) =>
       task.id === taskId ? { ...task, completed: !task.completed } : task
-    ));
+    );
+    await syncTasks(nextTasks);
   };
 
-  const removeTask = (taskId) => {
-    setTasks(tasks.filter((task) => task.id !== taskId));
+  const removeTask = async (taskId) => {
+    const nextTasks = tasks.filter((task) => task.id !== taskId);
+    await syncTasks(nextTasks);
   };
 
-  const clearCompleted = () => {
-    setTasks(tasks.filter((task) => !task.completed));
+  const clearCompleted = async () => {
+    const nextTasks = tasks.filter((task) => !task.completed);
+    await syncTasks(nextTasks);
   };
 
-  const clearAll = () => {
-    setTasks([]);
+  const clearAll = async () => {
+    await syncTasks([]);
   };
 
   const remaining = tasks.filter((task) => !task.completed).length;
@@ -87,11 +125,14 @@ export default function DashboardPage() {
             />
             <button
               type="submit"
-              className="inline-flex items-center justify-center rounded-3xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-500"
+              disabled={isSaving || !userId}
+              className="inline-flex items-center justify-center rounded-3xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-70"
             >
-              Add task
+              {isSaving ? 'Saving...' : 'Add task'}
             </button>
           </form>
+
+          {errorMsg && <p className="mt-3 text-sm text-red-500">{errorMsg}</p>}
 
           <section className="mt-10">
             {tasks.length === 0 ? (
